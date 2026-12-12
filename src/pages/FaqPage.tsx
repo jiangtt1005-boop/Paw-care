@@ -8,11 +8,11 @@ interface FaqPageProps {
 }
 
 export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
-  const [openIds, setOpenIds] = useState<string[]>(['faq-1', 'faq-2']);
+  const [openIds, setOpenIds] = useState<string[]>(['faq-pet-1', 'faq-pet-2', 'faq-1']);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  const categories = ['All', 'Booking & Process', 'Pet Care & Routines', 'Service Areas', 'Changes & Assistance'];
+  const categories = ['All', 'Pet Profiles & Care', 'Booking & Process', 'Pet Care & Routines', 'Service Areas', 'Changes & Assistance'];
 
   const toggleAccordion = (id: string) => {
     setOpenIds((prev) =>
@@ -37,12 +37,12 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
           <div className="max-w-3xl space-y-4">
             <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-wide text-[#A64B17] uppercase">
               <HelpCircle className="w-4 h-4 text-[#D96B27]" />
-              <span>Help & Answers</span>
+              <span>Help &amp; Answers</span>
               <span aria-hidden="true" className="text-[#C4B7A6]">·</span>
               <span>Paw Care Adelaide</span>
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#28231E] tracking-tight">
-              Frequently Asked Questions
+              Pet FAQs
             </h1>
             <p className="text-base sm:text-lg text-[#61574E] leading-relaxed">
               Find clear and practical information about booking an enquiry, what details to share about your dog or cat, suburb coverage in Adelaide, and how care visits are arranged.

@@ -16,7 +16,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
     { label: 'Service Areas', page: 'service-areas' },
     { label: 'About Us', page: 'about' },
     { label: 'Blog', page: 'blog' },
-    { label: 'FAQs', page: 'faqs' },
+    { label: 'Pet FAQs', page: 'faqs' },
     { label: 'Contact', page: 'contact' },
   ];
 

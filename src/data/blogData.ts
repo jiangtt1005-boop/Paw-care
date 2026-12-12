@@ -28,9 +28,51 @@ export interface BlogArticle {
   sections: BlogSectionItem[];
   ctaText: string;
   ctaSignOff: string;
+  showPetLinks?: boolean;
 }
 
 export const blogArticles: BlogArticle[] = [
+  {
+    slug: 'bringing-a-cat-or-dog-home-first-week-checklist',
+    title: 'Bringing a Cat or Dog Home: A First-Week Checklist',
+    category: 'Care Guides',
+    location: 'Adelaide, SA',
+    readTime: '3 min read',
+    image: siteImages.hero,
+    imageAlt: 'Illustrative photo of a dog and a cat resting side by side in a sunlit home',
+    introParagraphs: [
+      'A calm first week makes it easier to notice what your new cat or dog is comfortable with and what routines will help them settle into your home.',
+    ],
+    sections: [
+      {
+        id: 'guide-before-arrival',
+        number: '1',
+        title: 'Before arrival',
+        paragraphs: [
+          'Prepare a quiet resting area, food and water bowls, and a secure way to bring the pet home. For cats, set up a litter tray and a scratching surface. For dogs, plan a safe toilet area and check gates and doors.',
+        ],
+      },
+      {
+        id: 'guide-first-day',
+        number: '2',
+        title: 'On the first day',
+        paragraphs: [
+          'Give your pet time to explore a limited area. Keep introductions calm and gradual. Start with routines the pet already knows where possible.',
+        ],
+      },
+      {
+        id: 'guide-first-week',
+        number: '3',
+        title: 'During the first week',
+        paragraphs: [
+          'For kittens, plan supervised play and time to rest. For adult cats, provide quiet places to retreat. For puppies, plan frequent toilet breaks and short training sessions. For adult dogs, start with a predictable walking and rest schedule that suits the individual dog.',
+        ],
+      },
+    ],
+    ctaText: 'Explore example pet profiles across all four categories or read the Pet FAQs to compare daily care needs.',
+    ctaSignOff: 'Paw Care Adelaide – Caring for Your Best Friend, One Paw at a Time!',
+    showPetLinks: true,
+  },
   {
     slug: 'loving-and-reliable-dog-walking-and-pet-sitting-services',
     title: 'Paw Care Adelaide: Loving and Reliable Dog Walking and Pet Sitting Services',

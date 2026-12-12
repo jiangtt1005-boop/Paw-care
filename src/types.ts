@@ -7,6 +7,10 @@ export type ServiceType =
   | 'short-term-sitting'
   | 'combination-other';
 
+export type PetCategory = 'Kittens' | 'Adult Cats' | 'Puppies' | 'Adult Dogs';
+
+export type EnquiryPetOption = 'kitten' | 'adult-cat' | 'puppy' | 'adult-dog' | 'not-sure';
+
 export interface ServiceItem {
   id: ServiceType;
   title: string;
@@ -19,12 +23,24 @@ export interface ServiceItem {
   frequency: string;
 }
 
+export interface PetProfile {
+  id: string;
+  name: string;
+  category: PetCategory;
+  age: string;
+  personality: string;
+  dailyRoutine: string;
+  suitableHousehold: string;
+  image?: string;
+  alt?: string;
+}
+
 export interface BookingFormData {
   fullName: string;
   email: string;
   phone: string;
   suburbOrPostcode: string;
-  petType: 'dog' | 'cat' | 'both';
+  petType: EnquiryPetOption;
   petCount: string;
   service: ServiceType;
   preferredDate: string;
@@ -36,7 +52,12 @@ export interface FaqItem {
   id: string;
   question: string;
   answer: string;
-  category: 'Booking & Process' | 'Pet Care & Routines' | 'Service Areas' | 'Changes & Assistance';
+  category:
+    | 'Pet Profiles & Care'
+    | 'Booking & Process'
+    | 'Pet Care & Routines'
+    | 'Service Areas'
+    | 'Changes & Assistance';
 }
 
 export interface AdelaideArea {

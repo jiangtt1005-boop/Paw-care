@@ -1,14 +1,25 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Page } from '../types';
 import { blogArticles } from '../data/blogData';
 import { ArrowRight, BookOpen, CheckCircle2, PawPrint, ListOrdered } from 'lucide-react';
 
 interface BlogPageProps {
-  onNavigate: (page: Page) => void;
+  onNavigate: (page: Page, sectionId?: string) => void;
+  initialArticleSlug?: string;
 }
 
-export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
-  const article = blogArticles[0];
+export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, initialArticleSlug }) => {
+  const [selectedSlug, setSelectedSlug] = useState<string>(
+    initialArticleSlug || blogArticles[0].slug
+  );
+
+  useEffect(() => {
+    if (initialArticleSlug) {
+      setSelectedSlug(initialArticleSlug);
+    }
+  }, [initialArticleSlug]);
+
+  const article = blogArticles.find((a) => a.slug === selectedSlug) || blogArticles[0];
 
   const scrollToSection = (sectionId: string) => {
     const el = document.getElementById(sectionId);
@@ -25,11 +36,36 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
           <div className="max-w-3xl space-y-4">
             <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-wide text-[#A64B17] uppercase">
               <BookOpen className="w-4 h-4 text-[#D96B27]" />
-              <span>Blog &amp; Pet Care Guides</span>
+              <span>Blog &amp; Care Guides</span>
               <span aria-hidden="true" className="text-[#C4B7A6]">·</span>
               <span>Adelaide, South Australia</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#28231E] tracking-tight leading-[1.15]">
+
+            {/* Article Switcher */}
+            <div className="flex flex-wrap gap-2 pt-1">
+              {blogArticles.map((item) => {
+                const isSelected = item.slug === article.slug;
+                return (
+                  <button
+                    key={item.slug}
+                    type="button"
+                    onClick={() => setSelectedSlug(item.slug)}
+                    className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-xl border transition-colors cursor-pointer ${
+                      isSelected
+                        ? 'bg-white border-[#D96B27] text-[#D96B27] font-semibold shadow-xs'
+                        : 'bg-[#F3ECE3] border-[#E5DDD2] text-[#5C534B] hover:text-[#28231E]'
+                    }`}
+                  >
+                    {item.category === 'Care Guides' ? 'Care Guide: First-Week Checklist' : 'Dog Walking & Pet Sitting Guide'}
+                  </button>
+                );
+              })}
+            </div>
+
+            <h1
+              id={article.slug}
+              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#28231E] tracking-tight leading-[1.15]"
+            >
               {article.title}
             </h1>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-[#6B6157]">
@@ -46,7 +82,6 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
       {/* Article & Sidebar Layout */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          
           {/* Main Article Body */}
           <article className="lg:col-span-8 bg-white rounded-3xl border border-[#EAE3D9] shadow-xs overflow-hidden">
             {/* Featured Image */}
@@ -68,7 +103,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
                 ))}
               </div>
 
-              {/* Numbered Sections 1–6 */}
+              {/* Sections */}
               <div className="space-y-10 pt-4 border-t border-[#F0E9DF]">
                 {article.sections.map((section) => (
                   <section
@@ -83,11 +118,13 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
                       <span>{section.title}</span>
                     </h2>
 
-                    <div className="space-y-3.5 text-sm sm:text-base text-[#554C44] leading-relaxed">
-                      {section.paragraphs.map((p, pIdx) => (
-                        <p key={pIdx}>{p}</p>
-                      ))}
-                    </div>
+                    {section.paragraphs.length > 0 && (
+                      <div className="space-y-3.5 text-sm sm:text-base text-[#554C44] leading-relaxed">
+                        {section.paragraphs.map((p, pIdx) => (
+                          <p key={pIdx}>{p}</p>
+                        ))}
+                      </div>
+                    )}
 
                     {/* Bullet highlights */}
                     {section.bullets && (
@@ -96,15 +133,21 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
                           <li key={bIdx} className="flex items-start gap-3 text-sm sm:text-base text-[#4A423B]">
                             <CheckCircle2 className="w-4 h-4 text-[#476F53] shrink-0 mt-1" />
                             <span>
-                              <strong className="text-[#28231E]">{bullet.lead}:</strong>{' '}
-                              {bullet.detail}
+                              {article.showPetLinks ? (
+                                bullet.detail
+                              ) : (
+                                <>
+                                  <strong className="text-[#28231E]">{bullet.lead}:</strong>{' '}
+                                  {bullet.detail}
+                                </>
+                              )}
                             </span>
                           </li>
                         ))}
                       </ul>
                     )}
 
-                    {/* Structured Sub-items (Section 3) */}
+                    {/* Structured Sub-items */}
                     {section.subItems && (
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                         {section.subItems.map((item, sIdx) => (
@@ -136,67 +179,103 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
                 ))}
               </div>
 
-              {/* Final Call to Action Linked to Existing Paw Care Adelaide */}
-              <div className="pt-6 border-t border-[#F0E9DF]">
-                <div className="rounded-3xl bg-[#2E2822] text-[#F3EFE9] p-7 sm:p-10 border border-[#443B33] space-y-5">
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#E8A57A]">
-                    <PawPrint className="w-4 h-4 fill-current" />
-                    <span>Paw Care Adelaide</span>
-                  </div>
-
-                  <p className="text-base sm:text-lg text-[#EAE3D9] leading-relaxed">
-                    <a
-                      href="#home"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        onNavigate('home');
-                      }}
-                      className="underline decoration-[#D96B27] underline-offset-4 font-semibold text-white hover:text-[#F4B48C] transition-colors"
-                    >
-                      Visit our website to learn more about Paw Care Adelaide
-                    </a>{' '}
-                    and discover how we can help you with your pet care needs.
-                  </p>
-
-                  <p className="text-lg sm:text-xl font-bold text-white">
-                    {article.ctaSignOff}
-                  </p>
-
-                  <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-                    <a
-                      href="#home"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        onNavigate('home');
-                      }}
-                      className="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-white bg-[#D96B27] hover:bg-[#C25C1C] rounded-xl transition-colors whitespace-nowrap shrink-0"
-                    >
-                      <span>Visit Paw Care Adelaide</span>
-                      <ArrowRight className="w-4 h-4 ml-2" />
-                    </a>
-                    <a
-                      href="#services"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        onNavigate('services');
-                      }}
-                      className="inline-flex items-center justify-center px-6 py-3 text-sm font-medium text-[#E5DED5] bg-[#3E362F] hover:bg-[#4E443B] rounded-xl transition-colors whitespace-nowrap shrink-0"
-                    >
-                      Explore Our Services
-                    </a>
-                    <a
-                      href="#contact"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        onNavigate('contact');
-                      }}
-                      className="inline-flex items-center justify-center px-6 py-3 text-sm font-medium text-[#E5DED5] border border-[#5A4F45] hover:bg-[#3E362F] rounded-xl transition-colors whitespace-nowrap shrink-0"
-                    >
-                      Book an Enquiry
-                    </a>
+              {/* Article End Links / Call to Action */}
+              {article.showPetLinks ? (
+                <div className="pt-6 border-t border-[#F0E9DF]">
+                  <div className="rounded-3xl bg-[#FAF7F2] p-6 sm:p-8 border border-[#E5DDD2] space-y-4">
+                    <h2 className="text-lg font-bold text-[#28231E]">
+                      Next Steps
+                    </h2>
+                    <p className="text-sm text-[#5C534B] leading-relaxed">
+                      {article.ctaText}
+                    </p>
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+                      <a
+                        href="#pet-profiles"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate('home', 'pet-profiles');
+                        }}
+                        className="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-white bg-[#D96B27] hover:bg-[#C25C1C] rounded-xl transition-colors whitespace-nowrap shrink-0"
+                      >
+                        <span>View Pet Profiles</span>
+                        <ArrowRight className="w-4 h-4 ml-2" />
+                      </a>
+                      <a
+                        href="#pet-faqs"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate('home', 'pet-faqs');
+                        }}
+                        className="inline-flex items-center justify-center px-6 py-3 text-sm font-medium text-[#38312B] bg-white hover:bg-[#F5EFE8] border border-[#DDD3C7] rounded-xl transition-colors whitespace-nowrap shrink-0"
+                      >
+                        Read the Pet FAQs
+                      </a>
+                    </div>
                   </div>
                 </div>
-              </div>
+              ) : (
+                <div className="pt-6 border-t border-[#F0E9DF]">
+                  <div className="rounded-3xl bg-[#2E2822] text-[#F3EFE9] p-7 sm:p-10 border border-[#443B33] space-y-5">
+                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#E8A57A]">
+                      <PawPrint className="w-4 h-4 fill-current" />
+                      <span>Paw Care Adelaide</span>
+                    </div>
+
+                    <p className="text-base sm:text-lg text-[#EAE3D9] leading-relaxed">
+                      <a
+                        href="#home"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate('home');
+                        }}
+                        className="underline decoration-[#D96B27] underline-offset-4 font-semibold text-white hover:text-[#F4B48C] transition-colors"
+                      >
+                        Visit our website to learn more about Paw Care Adelaide
+                      </a>{' '}
+                      and discover how we can help you with your pet care needs.
+                    </p>
+
+                    <p className="text-lg sm:text-xl font-bold text-white">
+                      {article.ctaSignOff}
+                    </p>
+
+                    <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                      <a
+                        href="#home"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate('home');
+                        }}
+                        className="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-white bg-[#D96B27] hover:bg-[#C25C1C] rounded-xl transition-colors whitespace-nowrap shrink-0"
+                      >
+                        <span>Visit Paw Care Adelaide</span>
+                        <ArrowRight className="w-4 h-4 ml-2" />
+                      </a>
+                      <a
+                        href="#services"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate('services');
+                        }}
+                        className="inline-flex items-center justify-center px-6 py-3 text-sm font-medium text-[#E5DED5] bg-[#3E362F] hover:bg-[#4E443B] rounded-xl transition-colors whitespace-nowrap shrink-0"
+                      >
+                        Explore Our Services
+                      </a>
+                      <a
+                        href="#contact"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate('contact');
+                        }}
+                        className="inline-flex items-center justify-center px-6 py-3 text-sm font-medium text-[#E5DED5] border border-[#5A4F45] hover:bg-[#3E362F] rounded-xl transition-colors whitespace-nowrap shrink-0"
+                      >
+                        Book an Enquiry
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           </article>
 
@@ -229,29 +308,30 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
                 Adelaide Pet Care Support
               </span>
               <h3 className="text-lg font-bold text-[#2A241F]">
-                Looking for Dog Walking or Pet Sitting?
+                Explore Example Profiles &amp; Enquiries
               </h3>
               <p className="text-xs sm:text-sm text-[#61574E] leading-relaxed">
-                Explore our dog walking, in-home pet feeding, basic care, and short-term sitting services across Adelaide.
+                View our example pet profiles across all four categories, care environment details, or try the demo enquiry form.
               </p>
               <div className="pt-1 flex flex-col gap-2.5">
                 <button
-                  onClick={() => onNavigate('contact')}
+                  type="button"
+                  onClick={() => onNavigate('home', 'pet-profiles')}
                   className="w-full py-3 px-4 text-sm font-semibold text-white bg-[#D96B27] hover:bg-[#C25C1C] rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-2"
                 >
-                  <span>Book an Enquiry</span>
+                  <span>View Pet Profiles</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <button
-                  onClick={() => onNavigate('service-areas')}
+                  type="button"
+                  onClick={() => onNavigate('home', 'pet-faqs')}
                   className="w-full py-2.5 px-4 text-xs font-semibold text-[#4A423B] bg-[#FAF7F2] hover:bg-white border border-[#DDD3C7] rounded-xl transition-colors cursor-pointer"
                 >
-                  Check Adelaide Service Areas
+                  Read the Pet FAQs
                 </button>
               </div>
             </div>
           </aside>
-
         </div>
       </section>
     </div>

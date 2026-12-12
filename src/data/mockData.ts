@@ -1,5 +1,104 @@
 import { siteImages } from '../assets';
-import { ServiceItem, FaqItem, AdelaideArea } from '../types';
+import { ServiceItem, PetProfile, FaqItem, AdelaideArea } from '../types';
+
+export const petProfiles: PetProfile[] = [
+  // KITTENS
+  {
+    id: 'pet-luna',
+    name: 'Luna',
+    category: 'Kittens',
+    age: '4 months',
+    personality: 'Curious and playful.',
+    dailyRoutine: 'Enjoys short play sessions and naps in a quiet spot.',
+    suitableHousehold: 'May suit a household with time for supervised play.',
+    image: siteImages.kittenPippa,
+    alt: 'Illustrative photo of a young playful kitten beside a toy basket',
+  },
+  {
+    id: 'pet-milo',
+    name: 'Milo',
+    category: 'Kittens',
+    age: '5 months',
+    personality: 'Gentle and initially shy.',
+    dailyRoutine: 'Usually explores once the room is quiet.',
+    suitableHousehold: 'May suit a household that can introduce people gradually.',
+    image: siteImages.kittenMilo,
+    alt: 'Illustrative photo of a gentle ginger tabby kitten sitting on a woven rug',
+  },
+
+  // ADULT CATS
+  {
+    id: 'pet-olive',
+    name: 'Olive',
+    category: 'Adult Cats',
+    age: '3 years',
+    personality: 'Calm and independent.',
+    dailyRoutine: 'Enjoys a window perch and short evening play sessions.',
+    suitableHousehold: 'May suit a household that can offer a predictable routine and space to retreat.',
+    image: siteImages.homeFeeding,
+    alt: 'Illustrative photo of an adult tabby cat in a sunlit home kitchen',
+  },
+  {
+    id: 'pet-jasper',
+    name: 'Jasper',
+    category: 'Adult Cats',
+    age: '6 years',
+    personality: 'Sociable and relaxed.',
+    dailyRoutine: 'Often settles nearby while people are home.',
+    suitableHousehold: 'May suit someone looking for a cat that enjoys quiet company.',
+    image: siteImages.petJasper,
+    alt: 'Illustrative photo of a calm six-year-old adult grey tabby domestic shorthair cat with a white chest and white front paws resting on an oatmeal-coloured sofa',
+  },
+
+  // PUPPIES
+  {
+    id: 'pet-archie',
+    name: 'Archie',
+    category: 'Puppies',
+    age: '4 months',
+    personality: 'Enthusiastic and easily distracted.',
+    dailyRoutine:
+      'His example routine includes short training sessions, toilet breaks and plenty of rest.',
+    suitableHousehold: 'May suit a household with time for consistent daily training.',
+    image: siteImages.petArchie,
+    alt: 'Illustrative photo of a curious four-month-old golden-tan mixed-breed puppy sitting on a light beige rug beside a small soft toy',
+  },
+  {
+    id: 'pet-ruby',
+    name: 'Ruby',
+    category: 'Puppies',
+    age: '5 months',
+    personality: 'Curious and cautious in new surroundings.',
+    dailyRoutine: 'Enjoys exploring at her own pace.',
+    suitableHousehold: 'May suit a household that can introduce new places and people gradually.',
+    image: siteImages.petRuby,
+    alt: 'Illustrative photo of a five-month-old reddish-brown mixed-breed puppy with a cream muzzle and chest sitting beside a folded cream blanket',
+  },
+
+  // ADULT DOGS
+  {
+    id: 'pet-bailey',
+    name: 'Bailey',
+    category: 'Adult Dogs',
+    age: '4 years',
+    personality: 'Friendly and active.',
+    dailyRoutine: 'Enjoys walks and settles after activity.',
+    suitableHousehold: 'May suit a household that can provide regular exercise and downtime.',
+    image: siteImages.dogWalking,
+    alt: 'Illustrative photo of an active adult dog walking on a lead along a parkland path',
+  },
+  {
+    id: 'pet-daisy',
+    name: 'Daisy',
+    category: 'Adult Dogs',
+    age: '7 years',
+    personality: 'Quiet and affectionate.',
+    dailyRoutine: 'Enjoys gentle walks and resting near people.',
+    suitableHousehold: 'May suit a household with a steady routine.',
+    image: siteImages.petSitting,
+    alt: 'Illustrative photo of a relaxed adult dog resting comfortably on a plush indoor bed',
+  },
+];
 
 export const servicesData: ServiceItem[] = [
   {
@@ -77,6 +176,34 @@ export const servicesData: ServiceItem[] = [
 ];
 
 export const faqsData: FaqItem[] = [
+  {
+    id: 'faq-pet-1',
+    category: 'Pet Profiles & Care',
+    question: 'How do I choose between a younger pet and an adult pet?',
+    answer:
+      "Compare the time you have for supervision and training, your household routine, and the individual pet's personality. Younger pets often need more frequent supervision. An adult pet's profile may describe an established routine that you can compare with your own.",
+  },
+  {
+    id: 'faq-pet-2',
+    category: 'Pet Profiles & Care',
+    question: "What can I learn about the pet's current care?",
+    answer:
+      'Start with the profile for its daily routine and behaviour, then visit Care and Living Environment for examples of how cats and dogs are cared for.',
+  },
+  {
+    id: 'faq-pet-3',
+    category: 'Pet Profiles & Care',
+    question: 'Can I tell whether a pet will get along with children or other pets?',
+    answer:
+      'Use the profile as a starting point. Before making a decision about a real pet, ask its carer about previous experience with children or other animals and how introductions are normally handled.',
+  },
+  {
+    id: 'faq-pet-4',
+    category: 'Pet Profiles & Care',
+    question: 'What happens when I use the enquiry form?',
+    answer:
+      'The form lets you try the enquiry process using sample details. It shows a confirmation on the page. The details are not sent or stored.',
+  },
   {
     id: 'faq-1',
     category: 'Booking & Process',

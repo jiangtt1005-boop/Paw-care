@@ -85,7 +85,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   onClick={() => handleNav('faqs')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
-                  Frequently Asked Questions
+                  Pet FAQs
                 </button>
               </li>
               <li>
@@ -161,12 +161,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-[#3B342C] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9E9385]">
-          <p>© {new Date().getFullYear()} Paw Care Adelaide. All rights reserved.</p>
-          <div className="flex items-center gap-1 text-[#9E9385]">
-            <span>Dedicated to happy dogs and cats across Adelaide</span>
-            <Heart className="w-3.5 h-3.5 text-[#D96B27] inline fill-current ml-1" />
+        <div className="pt-8 border-t border-[#3B342C] space-y-3">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#9E9385]">
+            <p>© {new Date().getFullYear()} Paw Care Adelaide. All rights reserved.</p>
+            <div className="flex items-center gap-1 text-[#9E9385]">
+              <span>Dedicated to happy dogs and cats across Adelaide</span>
+              <Heart className="w-3.5 h-3.5 text-[#D96B27] inline fill-current ml-1" />
+            </div>
           </div>
+          <p className="text-xs leading-relaxed text-[#9E9385] max-w-4xl">
+            Paw Care Adelaide is a fictional business created for a university portfolio assessment. All pet profiles and services shown are for demonstration purposes only.
+          </p>
         </div>
       </div>
     </footer>

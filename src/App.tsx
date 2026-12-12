@@ -16,42 +16,72 @@ import { BlogPage } from './pages/BlogPage';
 import { ContactPage } from './pages/ContactPage';
 
 export default function App() {
+  const validPages: Page[] = ['home', 'services', 'about', 'service-areas', 'faqs', 'blog', 'contact'];
+
+  const homeSectionHashes = ['pet-profiles', 'care-environment', 'pet-faqs', 'care-guides', 'enquiry-area'];
+
   // Read initial page from hash if present
   const getInitialPage = (): Page => {
-    const hash = window.location.hash.replace('#', '') as Page;
-    const validPages: Page[] = ['home', 'services', 'about', 'service-areas', 'faqs', 'blog', 'contact'];
-    return validPages.includes(hash) ? hash : 'home';
+    const hash = window.location.hash.replace('#', '');
+    if (validPages.includes(hash as Page)) return hash as Page;
+    return 'home';
+  };
+
+  const getInitialScrollId = (): string | null => {
+    const hash = window.location.hash.replace('#', '');
+    return homeSectionHashes.includes(hash) ? hash : null;
   };
 
   const [currentPage, setCurrentPage] = useState<Page>(getInitialPage);
   const [presetService, setPresetService] = useState<ServiceType>('dog-walking');
   const [presetSuburb, setPresetSuburb] = useState<string>('');
+  const [blogArticleSlug, setBlogArticleSlug] = useState<string | undefined>(undefined);
+  const [pendingScrollId, setPendingScrollId] = useState<string | null>(getInitialScrollId);
 
   // Synchronise hash with current page
   useEffect(() => {
-    window.location.hash = currentPage;
-    
+    const pageHashes: Page[] = ['home', 'services', 'about', 'service-areas', 'faqs', 'blog', 'contact'];
+    const currentHash = window.location.hash.replace('#', '');
+    if (pageHashes.includes(currentPage) && !pendingScrollId && !homeSectionHashes.includes(currentHash)) {
+      window.location.hash = currentPage;
+    }
+
     // Dynamic page title for SEO & clarity
     const pageTitles: Record<Page, string> = {
-      home: 'Paw Care Adelaide | Local Dog Walking & Pet Sitting Adelaide',
+      home: 'Paw Care Adelaide | Find a Pet & Local Pet Care Services',
       services: 'Pet Care Services | Dog Walking & In-Home Feeding Adelaide',
       about: 'About Paw Care Adelaide | Local Pet Sitting & Care Services',
       'service-areas': 'Adelaide Service Areas | Suburb Coverage | Paw Care Adelaide',
-      faqs: 'Frequently Asked Questions | Paw Care Adelaide',
-      blog: 'Pet Care Blog | Dog Walking & Pet Sitting Adelaide | Paw Care Adelaide',
+      faqs: 'Pet FAQs | Paw Care Adelaide',
+      blog: 'Pet Care Blog & Care Guides | Paw Care Adelaide',
       contact: 'Book a Pet Care Enquiry | Paw Care Adelaide',
     };
 
     document.title = pageTitles[currentPage] || 'Paw Care Adelaide';
-  }, [currentPage]);
+  }, [currentPage, pendingScrollId]);
+
+  // Execute smooth scroll to a section ID after page transition
+  useEffect(() => {
+    if (!pendingScrollId) return;
+    const timer = setTimeout(() => {
+      const target = document.getElementById(pendingScrollId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      setPendingScrollId(null);
+    }, 80);
+    return () => clearTimeout(timer);
+  }, [currentPage, pendingScrollId]);
 
   // Listen for browser back/forward navigation
   useEffect(() => {
     const handleHashChange = () => {
-      const hash = window.location.hash.replace('#', '') as Page;
-      const validPages: Page[] = ['home', 'services', 'about', 'service-areas', 'faqs', 'blog', 'contact'];
-      if (validPages.includes(hash)) {
-        setCurrentPage(hash);
+      const hash = window.location.hash.replace('#', '');
+      if (validPages.includes(hash as Page)) {
+        setCurrentPage(hash as Page);
+      } else if (homeSectionHashes.includes(hash)) {
+        setCurrentPage('home');
+        setPendingScrollId(hash);
       }
     };
 
@@ -59,9 +89,17 @@ export default function App() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  const handleNavigate = (page: Page) => {
+  const handleNavigate = (page: Page, sectionId?: string, articleSlug?: string) => {
+    if (articleSlug) {
+      setBlogArticleSlug(articleSlug);
+    }
     setCurrentPage(page);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (sectionId) {
+      setPendingScrollId(sectionId);
+    } else {
+      setPendingScrollId(null);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const handleSelectServiceForBooking = (serviceId: ServiceType) => {
@@ -74,7 +112,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#2C2926]">
-      <Navbar currentPage={currentPage} onNavigate={handleNavigate} />
+      <Navbar currentPage={currentPage} onNavigate={(page) => handleNavigate(page)} />
 
       <main className="flex-1">
         {currentPage === 'home' && (
@@ -86,34 +124,39 @@ export default function App() {
 
         {currentPage === 'services' && (
           <ServicesPage
-            onNavigate={handleNavigate}
+            onNavigate={(page) => handleNavigate(page)}
             onSelectServiceForBooking={handleSelectServiceForBooking}
           />
         )}
 
-        {currentPage === 'about' && <AboutPage onNavigate={handleNavigate} />}
+        {currentPage === 'about' && <AboutPage onNavigate={(page) => handleNavigate(page)} />}
 
         {currentPage === 'service-areas' && (
           <ServiceAreasPage
-            onNavigate={handleNavigate}
+            onNavigate={(page) => handleNavigate(page)}
             onSetSuburbPreset={handleSetSuburbPreset}
           />
         )}
 
-        {currentPage === 'faqs' && <FaqPage onNavigate={handleNavigate} />}
+        {currentPage === 'faqs' && <FaqPage onNavigate={(page) => handleNavigate(page)} />}
 
-        {currentPage === 'blog' && <BlogPage onNavigate={handleNavigate} />}
+        {currentPage === 'blog' && (
+          <BlogPage
+            onNavigate={handleNavigate}
+            initialArticleSlug={blogArticleSlug}
+          />
+        )}
 
         {currentPage === 'contact' && (
           <ContactPage
-            onNavigate={handleNavigate}
+            onNavigate={(page) => handleNavigate(page)}
             presetService={presetService}
             presetSuburb={presetSuburb}
           />
         )}
       </main>
 
-      <Footer onNavigate={handleNavigate} />
+      <Footer onNavigate={(page) => handleNavigate(page)} />
     </div>
   );
 }
