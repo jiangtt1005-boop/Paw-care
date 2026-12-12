@@ -207,44 +207,44 @@ export const faqsData: FaqItem[] = [
   {
     id: 'faq-1',
     category: 'Booking & Process',
-    question: 'How can I request a booking?',
+    question: 'How does a booking enquiry work in this demonstration?',
     answer:
-      'You can request a booking by submitting our online Booking Enquiry form. Simply select your required service (such as dog walking or home feeding), enter your preferred dates and times, provide basic details about your pet, and let us know your Adelaide suburb. Once received, we will review our schedule and contact you directly to confirm availability and discuss arrangements.',
+      'You can try the enquiry workflow using our online demonstration form. Simply select a service or pet category, enter fictional contact details, preferred dates and a sample Adelaide suburb, then click Submit Demo Enquiry to see an on-page confirmation. No information is sent or stored, and no actual booking is created.',
   },
   {
     id: 'faq-2',
     category: 'Pet Care & Routines',
-    question: 'What information should I provide about my pet?',
+    question: 'What information is typically shared about a pet?',
     answer:
-      'To provide the best possible care, please share your pet’s name, breed, age, and general temperament. It is also helpful to include feeding routines, favorite toys or calming habits, any mobility or health considerations, and whether your dog walks well on a lead. The more details you provide, the better we can accommodate your pet’s natural rhythm.',
+      'In a real care arrangement, owners usually share their pet’s name, breed, age, and general temperament. It is also helpful to include feeding routines, favourite toys or calming habits, any mobility or health considerations, and whether a dog walks well on a lead so carers can support the pet’s natural rhythm.',
   },
   {
     id: 'faq-3',
     category: 'Booking & Process',
-    question: 'How are pet care arrangements confirmed?',
+    question: 'Does submitting the demo form confirm an actual booking?',
     answer:
-      'Submitting an enquiry does not automatically create an immediate booking. We carefully review every request to ensure scheduling availability and pet suitability. After receiving your enquiry, we will reach out via email or phone to confirm the exact dates, discuss access arrangements, and answer any questions you may have before finalizing the service.',
+      'No. Submitting the demonstration form does not create a booking, send an email, or save your details. In a real pet care service, an enquiry would be reviewed manually to confirm scheduling availability and pet suitability before any arrangement is finalised.',
   },
   {
     id: 'faq-4',
     category: 'Pet Care & Routines',
-    question: 'Can I request short-term pet care?',
+    question: 'Can I explore short-term pet care in the demo?',
     answer:
-      'Yes, we provide short-term pet care assistance for situations such as weekend getaways, long workdays, study periods, or unexpected personal events. Whether you need a single visit or care over several days, please submit an enquiry with your requested dates so we can discuss availability.',
+      'Yes, the Short-Term Pet Sitting option in this demonstration illustrates care for situations such as weekend getaways, long workdays, study periods, or personal commitments. You can test selecting single or multi-day sample dates in the demo enquiry form—no real booking or availability check takes place.',
   },
   {
     id: 'faq-5',
     category: 'Service Areas',
-    question: 'How can I check whether my suburb is covered?',
+    question: 'How can I check example Adelaide suburb coverage?',
     answer:
-      'You can visit our dedicated Service Areas page to see our coverage across metropolitan Adelaide and test your suburb in our interactive postcode checker. If your suburb is not explicitly listed, you are warmly encouraged to send an enquiry with your suburb or postcode, as coverage boundaries can often be arranged depending on daily scheduling.',
+      'You can visit our Service Areas page to browse example coverage regions across metropolitan Adelaide and filter by suburb or postcode. You can also test entering a fictional suburb in the demonstration enquiry form, though no actual availability checks are processed.',
   },
   {
     id: 'faq-6',
     category: 'Changes & Assistance',
-    question: 'How do I change or cancel a booking enquiry?',
+    question: 'How do I clear or reset a demonstration enquiry?',
     answer:
-      'If your schedule changes or you need to adjust dates, simply reply to your enquiry email or contact us directly with your updated requirements. Because bookings are finalized through mutual communication rather than automated lock-ins, adjustments can be discussed and coordinated smoothly.',
+      'Because the demonstration enquiry form never sends, stores, or locks in any information, nothing needs to be cancelled. You can use the Reset Form button or refresh the page at any time to clear the fields and try again with new fictional details.',
   },
 ];
 

@@ -4,7 +4,7 @@ import { EnquiryForm } from '../components/EnquiryForm';
 import { Clock, MapPin, Calendar, ShieldCheck } from 'lucide-react';
 
 interface ContactPageProps {
-  onNavigate: (page: Page) => void;
+  onNavigate: (page: Page, sectionId?: string) => void;
   presetService?: ServiceType;
   presetSuburb?: string;
 }
@@ -22,15 +22,15 @@ export const ContactPage: React.FC<ContactPageProps> = ({
           <div className="max-w-3xl space-y-4">
             <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-wide text-[#A64B17] uppercase">
               <Calendar className="w-4 h-4 text-[#D96B27]" />
-              <span>Booking Enquiries</span>
+              <span>Demonstration Enquiries</span>
               <span aria-hidden="true" className="text-[#C4B7A6]">·</span>
               <span>Adelaide, South Australia</span>
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#28231E] tracking-tight">
-              Request a Pet Care Booking
+              Try a Pet Care Enquiry
             </h1>
             <p className="text-base sm:text-lg text-[#61574E] leading-relaxed">
-              Try the demonstration booking enquiry form below using sample details to explore how enquiries work for cat and dog profiles and local pet care services across Adelaide.
+              Try the demonstration enquiry form below using fictional details to explore how enquiries work for cat and dog profiles and local pet care services across Adelaide.
             </p>
           </div>
         </div>
@@ -59,7 +59,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               </p>
               <button
                 type="button"
-                onClick={() => onNavigate('home')}
+                onClick={() => onNavigate('home', 'pet-profiles')}
                 className="text-xs font-semibold text-[#D96B27] hover:text-[#B85419] transition-colors cursor-pointer"
               >
                 View Pet Profiles →
@@ -97,7 +97,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             <div className="bg-[#FAF7F2] rounded-3xl p-6 border border-[#E5DDD2] space-y-3">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#A64B17]">
                 <Clock className="w-4 h-4 text-[#D96B27]" />
-                <span>Adelaide Working Hours</span>
+                <span>Adelaide Service Hours (Example)</span>
               </div>
               <p className="text-xs text-[#665D54] leading-relaxed">
                 Paw Care Adelaide is a fictional demonstration site illustrating local Adelaide pet care support (ACST).

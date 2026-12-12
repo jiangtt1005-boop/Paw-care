@@ -124,7 +124,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 Individual Attention
               </h3>
               <p className="text-sm text-[#665D54] leading-relaxed">
-                We believe in personalized care rather than rushed, mass visits. Each visit or walk is dedicated exclusively to your pets, respecting their temperament and individual speed.
+                We believe in personalised care rather than rushed, mass visits. Each visit or walk is dedicated exclusively to your pets, respecting their temperament and individual speed.
               </p>
             </div>
 
@@ -137,7 +137,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 Commitment to Clear Communication
               </h3>
               <p className="text-sm text-[#665D54] leading-relaxed">
-                Clear communication is the foundation of trust. We confirm all details before commencing care and send prompt check-ins with notes and photos so you are always kept in the loop.
+                Clear communication is the foundation of trust. In a real pet care arrangement, details are agreed upfront alongside regular visit notes and photo check-ins.
               </p>
             </div>
 
@@ -147,10 +147,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <h3 className="text-lg font-bold text-[#2A241F]">
-                Honest & Dependable Service
+                Honest &amp; Dependable Service
               </h3>
               <p className="text-sm text-[#665D54] leading-relaxed">
-                We only accept booking enquiries where scheduling and location allow us to deliver focused, calm care. If a date is unavailable or an area requires review, we communicate openly right away.
+                This portfolio site demonstrates how a local service would focus on calm, individualised care, prioritising suitable scheduling and transparent communication.
               </p>
             </div>
 
@@ -165,14 +165,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             Let’s Discuss Your Pet’s Care Needs
           </h2>
           <p className="text-sm sm:text-base text-[#61574E] max-w-xl mx-auto">
-            Tell us about your dog or cat, preferred dates, and Adelaide suburb. We will be happy to connect and explore arrangements with you.
+            Explore how a pet care enquiry works by entering fictional pet details, sample dates and an Adelaide suburb in our demonstration form.
           </p>
           <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3">
             <button
               onClick={() => onNavigate('contact')}
               className="px-6 py-3 text-sm font-semibold text-white bg-[#D96B27] hover:bg-[#C25C1C] rounded-xl transition-colors cursor-pointer"
             >
-              Submit an Enquiry
+              Try the Demo Form
             </button>
             <button
               onClick={() => onNavigate('faqs')}

@@ -51,7 +51,7 @@ export const ServiceAreasPage: React.FC<ServiceAreasPageProps> = ({ onNavigate, 
               Adelaide Service Coverage Areas
             </h1>
             <p className="text-base sm:text-lg text-[#61574E] leading-relaxed">
-              Paw Care Adelaide operates across metropolitan Adelaide, South Australia. Service coverage boundaries are adaptable and confirmed upon receiving your booking enquiry.
+              Paw Care Adelaide illustrates service coverage across metropolitan Adelaide, South Australia. The coverage regions below show how local suburb boundaries are organised in this demonstration.
             </p>
           </div>
         </div>
@@ -65,7 +65,7 @@ export const ServiceAreasPage: React.FC<ServiceAreasPageProps> = ({ onNavigate, 
               Check Your Adelaide Suburb or Postcode
             </h2>
             <p className="text-sm text-[#61574E]">
-              Type your suburb name or 4-digit South Australian postcode below to see placeholder coverage regions or send an enquiry to confirm availability.
+              Type a suburb name or 4-digit South Australian postcode below to filter the example coverage regions, or pre-fill the demonstration enquiry form.
             </p>
           </div>
 
@@ -84,16 +84,16 @@ export const ServiceAreasPage: React.FC<ServiceAreasPageProps> = ({ onNavigate, 
               onClick={() => handleConfirmSuburb()}
               className="px-6 py-3 text-sm font-semibold text-white bg-[#D96B27] hover:bg-[#C25C1C] rounded-xl transition-colors cursor-pointer shrink-0"
             >
-              Confirm My Suburb
+              Try Suburb in Demo
             </button>
           </div>
 
-          {/* Placeholder Notice */}
+          {/* Demonstration Notice */}
           <div className="mt-6 p-4 rounded-2xl bg-[#F6F1EA] border border-[#E5DDD2] flex items-start gap-3">
             <Info className="w-5 h-5 text-[#8F5528] shrink-0 mt-0.5" />
             <div className="text-xs sm:text-sm text-[#61574E] leading-relaxed">
-              <strong className="text-[#2C2621]">Coverage Policy & Editable Placeholders:</strong>{' '}
-              Specific service boundaries and suburb lists are editable placeholders to be confirmed individually. If your suburb is not shown or is situated in outer metropolitan Adelaide, please send an enquiry so we can review route feasibility for your pet’s dates.
+              <strong className="text-[#2C2621]">Demonstration Coverage Note:</strong>{' '}
+              The suburb lists and coverage labels shown here are illustrative examples for metropolitan Adelaide. No actual availability checks or bookings are processed when you test a suburb in the demonstration form.
             </div>
           </div>
         </div>
@@ -148,7 +148,7 @@ export const ServiceAreasPage: React.FC<ServiceAreasPageProps> = ({ onNavigate, 
                         <button
                           key={sIdx}
                           onClick={() => handleConfirmSuburb(suburb)}
-                          title="Click to enquiry for this suburb"
+                          title="Click to test this suburb in the demo form"
                           className="text-xs px-2.5 py-1 rounded-md bg-[#FAF7F2] hover:bg-[#F2EAE0] text-[#4F463E] border border-[#E8DEC0] transition-colors cursor-pointer text-left"
                         >
                           {suburb}
@@ -163,7 +163,7 @@ export const ServiceAreasPage: React.FC<ServiceAreasPageProps> = ({ onNavigate, 
                     onClick={() => handleConfirmSuburb(region.region)}
                     className="w-full py-2.5 px-3 text-xs font-semibold text-[#D96B27] hover:text-[#B85419] bg-[#FDF9F5] hover:bg-[#F9EFE6] rounded-lg transition-colors flex items-center justify-center gap-1 cursor-pointer"
                   >
-                    <span>Enquire for {region.region}</span>
+                    <span>Try Demo for {region.region}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -173,18 +173,18 @@ export const ServiceAreasPage: React.FC<ServiceAreasPageProps> = ({ onNavigate, 
         </div>
       </section>
 
-      {/* Confirmation & Outside Area Note */}
+      {/* Demonstration Note */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-[#FAF7F2] rounded-3xl p-8 sm:p-12 border border-[#E5DDD2] space-y-6">
           <div className="max-w-2xl space-y-2">
             <span className="text-xs font-bold uppercase tracking-wider text-[#A64B17] block">
-              Flexible Scheduling
+              Demonstration Coverage
             </span>
             <h2 className="text-2xl font-bold text-[#2A241F]">
               Don’t See Your Suburb Listed?
             </h2>
             <p className="text-sm text-[#61574E] leading-relaxed">
-              We frequently accommodate nearby suburbs and outer metropolitan locations depending on the care schedule for that day. Simply submit an enquiry with your suburb or postcode, and we will let you know whether we can assist on your preferred dates.
+              Explore how service availability enquiries could work by entering a fictional suburb or postcode in our demonstration form. No actual availability checks or bookings will be processed.
             </p>
           </div>
 
@@ -193,7 +193,7 @@ export const ServiceAreasPage: React.FC<ServiceAreasPageProps> = ({ onNavigate, 
               onClick={() => onNavigate('contact')}
               className="inline-flex items-center px-6 py-3 text-sm font-semibold text-white bg-[#D96B27] hover:bg-[#C25C1C] rounded-xl transition-colors cursor-pointer"
             >
-              <span>Submit Suburb Enquiry</span>
+              <span>Try a Suburb Enquiry</span>
               <ArrowRight className="w-4 h-4 ml-2" />
             </button>
           </div>

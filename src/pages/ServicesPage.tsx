@@ -176,10 +176,10 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate, onSelect
               Our Core Standards
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-[#2A241F]">
-              What You Can Expect from Every Booking
+              What Pet Owners Expect from Local Care
             </h2>
             <p className="text-sm text-[#665D54] mt-1">
-              Every arrangement is managed with high regard for your pet’s emotional well-being and security.
+              These illustrative standards highlight how attentive care prioritises your pet’s emotional well-being and security.
             </p>
           </div>
 
@@ -224,14 +224,14 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate, onSelect
             Need a Custom Combination of Services?
           </h2>
           <p className="text-sm text-[#685E55]">
-            Many Adelaide pet owners combine dog walking with afternoon feeding or weekend sitting visits. Submit an enquiry and describe your exact schedule.
+            Many Adelaide pet owners combine dog walking with afternoon feeding or weekend sitting visits. Try the demonstration form with a sample combination schedule to see how enquiries work.
           </p>
           <div className="pt-2">
             <button
               onClick={() => onNavigate('contact')}
               className="inline-flex items-center px-6 py-3 text-sm font-semibold text-white bg-[#D96B27] hover:bg-[#C25C1C] rounded-xl transition-colors cursor-pointer"
             >
-              <span>Submit General Enquiry</span>
+              <span>Try a General Enquiry</span>
               <ArrowRight className="w-4 h-4 ml-2" />
             </button>
           </div>

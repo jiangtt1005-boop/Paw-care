@@ -270,7 +270,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, initialArticleSl
                         }}
                         className="inline-flex items-center justify-center px-6 py-3 text-sm font-medium text-[#E5DED5] border border-[#5A4F45] hover:bg-[#3E362F] rounded-xl transition-colors whitespace-nowrap shrink-0"
                       >
-                        Book an Enquiry
+                        Try Demo Enquiry
                       </a>
                     </div>
                   </div>

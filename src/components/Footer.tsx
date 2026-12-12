@@ -26,7 +26,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <span className="text-xl font-bold tracking-tight text-white">Paw Care Adelaide</span>
             </div>
             <p className="text-sm leading-relaxed text-[#BDB2A5]">
-              Friendly, dependable, and convenient local pet care services across Adelaide, South Australia. Supporting busy owners with attentive dog walking, in-home feeding, and personalized pet sitting.
+              Friendly, dependable, and convenient local pet care services across Adelaide, South Australia. Supporting busy owners with attentive dog walking, in-home feeding, and personalised pet sitting.
             </p>
             <div className="flex items-center gap-2 text-xs text-[#9E9385]">
               <MapPin className="w-4 h-4 text-[#D96B27] shrink-0" />
@@ -93,7 +93,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   onClick={() => handleNav('contact')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
-                  Contact & Booking Enquiry
+                  Contact &amp; Demo Enquiry
                 </button>
               </li>
             </ul>
@@ -140,38 +140,44 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </ul>
           </div>
 
-          {/* Enquiry & Availability Notice */}
+          {/* Demonstration Information */}
           <div className="space-y-4">
             <h4 className="text-sm font-semibold tracking-wide text-white uppercase">
-              Arrangement Information
+              Demonstration Information
             </h4>
             <p className="text-sm leading-relaxed text-[#BDB2A5]">
-              All bookings are arranged through direct communication following your online enquiry. We verify pet routines, scheduling compatibility, and location access beforehand.
+              Explore how a pet care enquiry would work using our interactive demonstration form. Visitors can explore pet profiles, select services and test the enquiry process using sample information.
             </p>
             <div className="p-3.5 rounded-xl bg-[#322B24] border border-[#443B32] space-y-2">
               <div className="flex items-center gap-2 text-xs font-medium text-[#E5DED5]">
                 <Clock className="w-3.5 h-3.5 text-[#D96B27]" />
-                <span>Enquiries Reviewed Daily (ACST)</span>
+                <span>Educational Demonstration</span>
               </div>
-              <p className="text-xs text-[#9E9385]">
-                Prompt responses provided to discuss pet arrangements across Adelaide.
+              <p className="text-xs text-[#CFC6BA] leading-relaxed">
+                No actual bookings are processed and no enquiries are received.
               </p>
             </div>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 border-t border-[#3B342C] space-y-3">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#9E9385]">
+        {/* Bottom Bar & Educational Disclaimer */}
+        <div className="pt-8 border-t border-[#3B342C] space-y-5">
+          <div className="p-4 sm:p-5 rounded-xl bg-[#322B24] border border-[#443B32] space-y-1.5">
+            <h4 className="text-xs sm:text-sm font-semibold tracking-wide text-white uppercase">
+              Educational Disclaimer
+            </h4>
+            <p className="text-xs sm:text-sm leading-relaxed text-[#D8CFC3] max-w-5xl">
+              Paw Care Adelaide is a fictional business created for a Flinders University portfolio assessment. All pet profiles, services and enquiry forms are for demonstration purposes only. No actual bookings are accepted. Enquiry forms do not send or store submitted information. Please use fictional details only and do not enter personal information.
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#BDB2A5]">
             <p>© {new Date().getFullYear()} Paw Care Adelaide. All rights reserved.</p>
-            <div className="flex items-center gap-1 text-[#9E9385]">
+            <div className="flex items-center gap-1 text-[#BDB2A5]">
               <span>Dedicated to happy dogs and cats across Adelaide</span>
               <Heart className="w-3.5 h-3.5 text-[#D96B27] inline fill-current ml-1" />
             </div>
           </div>
-          <p className="text-xs leading-relaxed text-[#9E9385] max-w-4xl">
-            Paw Care Adelaide is a fictional business created for a university portfolio assessment. All pet profiles and services shown are for demonstration purposes only.
-          </p>
         </div>
       </div>
     </footer>

@@ -105,11 +105,12 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
   return (
     <div className="space-y-4">
       <p className="text-sm sm:text-base font-medium text-[#4A423B] leading-relaxed">
-        Choose a pet profile, think about what you'd like to ask, then try the demo enquiry form using sample details.
+        Choose a pet profile or service, then try the demonstration enquiry form using fictional details.
       </p>
 
       <form
         onSubmit={handleFormSubmit}
+        autoComplete="off"
         className="bg-white rounded-3xl p-6 sm:p-10 border border-[#EAE3D9] shadow-xs space-y-6"
         noValidate
       >
@@ -126,7 +127,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
         <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E5DDD2] flex items-start gap-3">
           <Info className="w-5 h-5 text-[#476F53] shrink-0 mt-0.5" />
           <p className="text-xs sm:text-sm font-medium text-[#3B342E] leading-relaxed">
-            This is a demo form. Please use sample details only. The information you enter will not be sent or stored.
+            This is a demonstration form. Please use fictional details only. The information you enter will not be sent or stored.
           </p>
         </div>
 
@@ -140,10 +141,12 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
             <input
               id="enquiry-fullname"
               type="text"
+              autoComplete="off"
               required
               value={formData.fullName}
               onChange={(e) => {
                 setFormData({ ...formData, fullName: e.target.value });
+                if (errors.fullName) setErrors({ ...errors, fullName: undefined });
                 if (demoSubmitted) setDemoSubmitted(false);
               }}
               placeholder="e.g. Alex Sample"
@@ -167,10 +170,12 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
             <input
               id="enquiry-email"
               type="email"
+              autoComplete="off"
               required
               value={formData.email}
               onChange={(e) => {
                 setFormData({ ...formData, email: e.target.value });
+                if (errors.email) setErrors({ ...errors, email: undefined });
                 if (demoSubmitted) setDemoSubmitted(false);
               }}
               placeholder="e.g. sample@example.com"
@@ -194,10 +199,12 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
             <input
               id="enquiry-phone"
               type="tel"
+              autoComplete="off"
               required
               value={formData.phone}
               onChange={(e) => {
                 setFormData({ ...formData, phone: e.target.value });
+                if (errors.phone) setErrors({ ...errors, phone: undefined });
                 if (demoSubmitted) setDemoSubmitted(false);
               }}
               placeholder="e.g. 0400 000 000"
@@ -221,10 +228,12 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
             <input
               id="enquiry-suburb"
               type="text"
+              autoComplete="off"
               required
               value={formData.suburbOrPostcode}
               onChange={(e) => {
                 setFormData({ ...formData, suburbOrPostcode: e.target.value });
+                if (errors.suburbOrPostcode) setErrors({ ...errors, suburbOrPostcode: undefined });
                 if (demoSubmitted) setDemoSubmitted(false);
               }}
               placeholder="e.g. Norwood (5067) or Adelaide CBD (5000)"
@@ -359,8 +368,12 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
               <textarea
                 id="enquiry-notes"
                 rows={4}
+                autoComplete="off"
                 value={formData.additionalRequirements}
-                onChange={(e) => setFormData({ ...formData, additionalRequirements: e.target.value })}
+                onChange={(e) => {
+                  setFormData({ ...formData, additionalRequirements: e.target.value });
+                  if (demoSubmitted) setDemoSubmitted(false);
+                }}
                 placeholder="Share sample questions about a cat or dog profile, daily routines, feeding instructions, or care preferences..."
                 className="w-full px-4 py-3 bg-[#FAF7F2] border border-[#DDD3C7] rounded-xl text-sm focus:outline-hidden focus:ring-2 focus:ring-[#D96B27]/30 focus:border-[#D96B27]"
               />
@@ -368,36 +381,33 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
           </div>
         </div>
 
-        {/* Important Booking Disclaimer Notice */}
+        {/* Demonstration Disclaimer Notice below inputs */}
         <div className="p-4 rounded-xl bg-[#FFF9F4] border border-[#F6E1D3] flex items-start gap-3">
           <Info className="w-5 h-5 text-[#D96B27] shrink-0 mt-0.5" />
-          <div className="text-xs text-[#7B4620] leading-relaxed">
-            <strong>Notice:</strong> Submitting an enquiry does not automatically confirm a booking. All profiles and enquiries on this site are for demonstration only.
-          </div>
+          <p className="text-xs sm:text-sm font-medium text-[#7B4620] leading-relaxed">
+            This demonstration does not create a booking, send an email or save your information.
+          </p>
         </div>
 
-        {/* Submit Demo Button (type="button" prevents any default server submission) */}
+        {/* Submit Demo & Reset Buttons (e.preventDefault() prevents any network submission) */}
         <div className="pt-2 space-y-4">
           <div className="flex flex-col sm:flex-row gap-3">
             <button
-              type="button"
-              onClick={handleDemoSubmit}
+              type="submit"
               className="flex-1 py-4 px-6 text-base font-semibold text-white bg-[#D96B27] hover:bg-[#C25C1C] rounded-xl shadow-xs transition-colors cursor-pointer flex items-center justify-center gap-2"
             >
               <Send className="w-4 h-4" />
-              <span>Submit Booking Enquiry</span>
+              <span>Submit Demo Enquiry</span>
             </button>
 
-            {demoSubmitted && (
-              <button
-                type="button"
-                onClick={handleReset}
-                className="py-4 px-5 text-sm font-semibold text-[#3D352E] bg-[#FAF7F2] hover:bg-[#F2ECE4] border border-[#DDD3C7] rounded-xl transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
-              >
-                <RefreshCw className="w-4 h-4 text-[#D96B27]" />
-                <span>Clear Form</span>
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={handleReset}
+              className="py-4 px-5 text-sm font-semibold text-[#3D352E] bg-[#FAF7F2] hover:bg-[#F2ECE4] border border-[#DDD3C7] rounded-xl transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
+            >
+              <RefreshCw className="w-4 h-4 text-[#D96B27]" />
+              <span>Reset Form</span>
+            </button>
           </div>
 
           {/* Accessible status message immediately below button */}
@@ -405,7 +415,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
             {demoSubmitted && (
               <div className="p-4 rounded-2xl bg-[#EBF1EC] border border-[#C6D9CB] text-[#2F4E37] flex items-center gap-3 text-sm font-semibold">
                 <CheckCircle2 className="w-5 h-5 text-[#476F53] shrink-0" />
-                <span>Demo complete. No information was sent.</span>
+                <span>Demo complete! No information was sent or stored. No booking has been created.</span>
               </div>
             )}
           </div>

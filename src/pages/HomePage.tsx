@@ -48,10 +48,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectServiceF
       : petProfiles.filter((profile) => profile.category === activeCategory);
 
   const scrollToSection = (sectionId: string) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    onNavigate('home', sectionId);
   };
 
   const handleCategoryClick = (category: PetCategory) => {
@@ -73,9 +70,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectServiceF
         `Sample question about fictional example profile: ${profile.name} (${profile.category}, ${profile.age})`
       );
     }
-    setTimeout(() => {
-      scrollToSection(destinationId);
-    }, 50);
+    scrollToSection(destinationId);
   };
 
   const toggleFaq = (id: string) => {
@@ -531,7 +526,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectServiceF
             Try the Demonstration Form
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-[#2A241F]">
-            Booking &amp; Pet Enquiries
+            Pet Care &amp; Profile Enquiries
           </h2>
         </div>
 

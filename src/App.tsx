@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Page, ServiceType } from './types';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -15,38 +15,65 @@ import { FaqPage } from './pages/FaqPage';
 import { BlogPage } from './pages/BlogPage';
 import { ContactPage } from './pages/ContactPage';
 
+const VALID_PAGES: Page[] = [
+  'home',
+  'services',
+  'about',
+  'service-areas',
+  'faqs',
+  'blog',
+  'contact',
+];
+
+const HOME_SECTION_HASHES = [
+  'pet-profiles',
+  'care-environment',
+  'pet-faqs',
+  'care-guides',
+  'enquiry-area',
+];
+
+function parseHashState(rawHash: string): { page: Page; sectionId: string | null } {
+  const hash = rawHash.replace(/^#/, '');
+  if ((VALID_PAGES as string[]).includes(hash)) {
+    return { page: hash as Page, sectionId: null };
+  }
+  if (HOME_SECTION_HASHES.includes(hash)) {
+    return { page: 'home', sectionId: hash };
+  }
+  return { page: 'home', sectionId: null };
+}
+
+function buildUrlWithHash(targetHash: string): string {
+  return `${window.location.pathname}${window.location.search}#${targetHash}`;
+}
+
 export default function App() {
-  const validPages: Page[] = ['home', 'services', 'about', 'service-areas', 'faqs', 'blog', 'contact'];
+  const initialState = parseHashState(window.location.hash);
 
-  const homeSectionHashes = ['pet-profiles', 'care-environment', 'pet-faqs', 'care-guides', 'enquiry-area'];
-
-  // Read initial page from hash if present
-  const getInitialPage = (): Page => {
-    const hash = window.location.hash.replace('#', '');
-    if (validPages.includes(hash as Page)) return hash as Page;
-    return 'home';
-  };
-
-  const getInitialScrollId = (): string | null => {
-    const hash = window.location.hash.replace('#', '');
-    return homeSectionHashes.includes(hash) ? hash : null;
-  };
-
-  const [currentPage, setCurrentPage] = useState<Page>(getInitialPage);
+  const [currentPage, setCurrentPage] = useState<Page>(initialState.page);
   const [presetService, setPresetService] = useState<ServiceType>('dog-walking');
   const [presetSuburb, setPresetSuburb] = useState<string>('');
   const [blogArticleSlug, setBlogArticleSlug] = useState<string | undefined>(undefined);
-  const [pendingScrollId, setPendingScrollId] = useState<string | null>(getInitialScrollId);
+  const [pendingScroll, setPendingScroll] = useState<{ id: string; nonce: number } | null>(
+    initialState.sectionId ? { id: initialState.sectionId, nonce: 1 } : null
+  );
 
-  // Synchronise hash with current page
+  const lastLocationRef = useRef<string>(
+    `${window.location.pathname}${window.location.search}${window.location.hash || '#home'}`
+  );
+
+  // Ensure empty initial hash defaults to #home without pushing a duplicate history entry
   useEffect(() => {
-    const pageHashes: Page[] = ['home', 'services', 'about', 'service-areas', 'faqs', 'blog', 'contact'];
-    const currentHash = window.location.hash.replace('#', '');
-    if (pageHashes.includes(currentPage) && !pendingScrollId && !homeSectionHashes.includes(currentHash)) {
-      window.location.hash = currentPage;
+    if (!window.location.hash || window.location.hash === '#') {
+      const nextUrl = buildUrlWithHash('home');
+      window.history.replaceState(null, '', nextUrl);
+      lastLocationRef.current = nextUrl;
     }
+  }, []);
 
-    // Dynamic page title for SEO & clarity
+  // Update document title for the active page
+  useEffect(() => {
     const pageTitles: Record<Page, string> = {
       home: 'Paw Care Adelaide | Find a Pet & Local Pet Care Services',
       services: 'Pet Care Services | Dog Walking & In-Home Feeding Adelaide',
@@ -54,50 +81,70 @@ export default function App() {
       'service-areas': 'Adelaide Service Areas | Suburb Coverage | Paw Care Adelaide',
       faqs: 'Pet FAQs | Paw Care Adelaide',
       blog: 'Pet Care Blog & Care Guides | Paw Care Adelaide',
-      contact: 'Book a Pet Care Enquiry | Paw Care Adelaide',
+      contact: 'Try a Pet Care Enquiry | Paw Care Adelaide',
     };
 
     document.title = pageTitles[currentPage] || 'Paw Care Adelaide';
-  }, [currentPage, pendingScrollId]);
+  }, [currentPage]);
 
-  // Execute smooth scroll to a section ID after page transition
+  // Execute smooth scroll to a homepage section ID after page transition
   useEffect(() => {
-    if (!pendingScrollId) return;
+    if (!pendingScroll) return;
     const timer = setTimeout(() => {
-      const target = document.getElementById(pendingScrollId);
+      const target = document.getElementById(pendingScroll.id);
       if (target) {
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
-      setPendingScrollId(null);
+      setPendingScroll(null);
     }, 80);
     return () => clearTimeout(timer);
-  }, [currentPage, pendingScrollId]);
+  }, [currentPage, pendingScroll]);
 
-  // Listen for browser back/forward navigation
+  // Synchronise state when browser Back/Forward buttons or manual hash edits occur
   useEffect(() => {
-    const handleHashChange = () => {
-      const hash = window.location.hash.replace('#', '');
-      if (validPages.includes(hash as Page)) {
-        setCurrentPage(hash as Page);
-      } else if (homeSectionHashes.includes(hash)) {
-        setCurrentPage('home');
-        setPendingScrollId(hash);
+    const syncFromLocation = () => {
+      const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+      if (currentUrl === lastLocationRef.current) return;
+      lastLocationRef.current = currentUrl;
+
+      const { page, sectionId } = parseHashState(window.location.hash);
+      setCurrentPage(page);
+      if (sectionId) {
+        setPendingScroll((prev) => ({ id: sectionId, nonce: (prev?.nonce ?? 0) + 1 }));
+      } else {
+        setPendingScroll(null);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     };
 
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('popstate', syncFromLocation);
+    window.addEventListener('hashchange', syncFromLocation);
+    return () => {
+      window.removeEventListener('popstate', syncFromLocation);
+      window.removeEventListener('hashchange', syncFromLocation);
+    };
   }, []);
 
   const handleNavigate = (page: Page, sectionId?: string, articleSlug?: string) => {
     if (articleSlug) {
       setBlogArticleSlug(articleSlug);
     }
+
+    const targetHash = page === 'home' && sectionId ? sectionId : page;
+    const currentHash = window.location.hash.replace(/^#/, '');
+
+    if (currentHash !== targetHash) {
+      const nextUrl = buildUrlWithHash(targetHash);
+      window.history.pushState(null, '', nextUrl);
+      lastLocationRef.current = nextUrl;
+    }
+
     setCurrentPage(page);
+
     if (sectionId) {
-      setPendingScrollId(sectionId);
+      setPendingScroll((prev) => ({ id: sectionId, nonce: (prev?.nonce ?? 0) + 1 }));
     } else {
-      setPendingScrollId(null);
+      setPendingScroll(null);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
@@ -149,7 +196,7 @@ export default function App() {
 
         {currentPage === 'contact' && (
           <ContactPage
-            onNavigate={(page) => handleNavigate(page)}
+            onNavigate={handleNavigate}
             presetService={presetService}
             presetSuburb={presetSuburb}
           />

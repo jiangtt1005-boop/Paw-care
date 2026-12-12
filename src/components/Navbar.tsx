@@ -72,7 +72,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
               onClick={() => handleLinkClick('contact')}
               className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-[#D96B27] hover:bg-[#C25C1C] rounded-xl shadow-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Book an Enquiry
+              Try Demo Enquiry
             </button>
 
             {/* Mobile menu toggle */}
@@ -115,7 +115,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
               onClick={() => handleLinkClick('contact')}
               className="w-full py-3 px-4 text-center font-semibold text-white bg-[#D96B27] hover:bg-[#C25C1C] rounded-xl shadow-xs transition-colors"
             >
-              Book an Enquiry
+              Try Demo Enquiry
             </button>
           </div>
         </div>

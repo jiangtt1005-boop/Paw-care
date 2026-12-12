@@ -45,7 +45,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
               Pet FAQs
             </h1>
             <p className="text-base sm:text-lg text-[#61574E] leading-relaxed">
-              Find clear and practical information about booking an enquiry, what details to share about your dog or cat, suburb coverage in Adelaide, and how care visits are arranged.
+              Find clear and practical information about how the demonstration enquiry works, what details are typically considered for dogs and cats, example Adelaide suburb coverage, and pet care routines.
             </p>
           </div>
         </div>
@@ -158,14 +158,14 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
               Have a Specific Question About Your Pet?
             </h3>
             <p className="text-sm text-[#665D54]">
-              We are pleased to answer queries about your dog or cat’s routines, feeding, or Adelaide locations.
+              Explore how pet care questions work by trying our interactive demonstration enquiry form with fictional details.
             </p>
           </div>
           <button
             onClick={() => onNavigate('contact')}
             className="inline-flex items-center px-6 py-3 text-sm font-semibold text-white bg-[#D96B27] hover:bg-[#C25C1C] rounded-xl transition-colors cursor-pointer shrink-0"
           >
-            <span>Ask via Booking Enquiry</span>
+            <span>Try Demo Enquiry</span>
             <ArrowRight className="w-4 h-4 ml-2" />
           </button>
         </div>
