@@ -534,6 +534,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectServiceF
           presetService="combination-other"
           presetPetType={enquiryPresetOption}
           presetPetNote={enquiryPresetNote}
+          onNavigate={onNavigate}
         />
       </section>
 

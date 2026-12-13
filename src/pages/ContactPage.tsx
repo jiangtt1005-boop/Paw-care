@@ -41,7 +41,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Form Column */}
           <div className="lg:col-span-8">
-            <EnquiryForm presetService={presetService} presetSuburb={presetSuburb} />
+            <EnquiryForm
+              presetService={presetService}
+              presetSuburb={presetSuburb}
+              onNavigate={onNavigate}
+            />
           </div>
 
           {/* Right Column: Demonstration & Process Info */}

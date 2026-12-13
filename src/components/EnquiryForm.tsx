@@ -1,12 +1,13 @@
-import React, { useState, useEffect } from 'react';
-import { ServiceType, BookingFormData, EnquiryPetOption } from '../types';
-import { Send, CheckCircle2, AlertCircle, Info, RefreshCw } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Page, ServiceType, BookingFormData, EnquiryPetOption } from '../types';
+import { Send, CheckCircle2, AlertCircle, Info, RefreshCw, Home, ArrowRight } from 'lucide-react';
 
 interface EnquiryFormProps {
   presetService?: ServiceType;
   presetSuburb?: string;
   presetPetNote?: string;
   presetPetType?: EnquiryPetOption;
+  onNavigate?: (page: Page) => void;
 }
 
 export const EnquiryForm: React.FC<EnquiryFormProps> = ({
@@ -14,6 +15,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
   presetSuburb = '',
   presetPetNote = '',
   presetPetType = 'not-sure',
+  onNavigate,
 }) => {
   const [formData, setFormData] = useState<BookingFormData>({
     fullName: '',
@@ -31,6 +33,10 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
   const [errors, setErrors] = useState<Partial<Record<keyof BookingFormData, string>>>({});
   const [demoSubmitted, setDemoSubmitted] = useState(false);
 
+  const confirmationCardRef = useRef<HTMLDivElement>(null);
+  const confirmationHeadingRef = useRef<HTMLHeadingElement>(null);
+  const formHeadingRef = useRef<HTMLHeadingElement>(null);
+
   useEffect(() => {
     setFormData((prev) => ({
       ...prev,
@@ -40,6 +46,15 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
       additionalRequirements: presetPetNote || prev.additionalRequirements,
     }));
   }, [presetService, presetSuburb, presetPetNote, presetPetType]);
+
+  useEffect(() => {
+    if (!demoSubmitted) return;
+    confirmationCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const timer = setTimeout(() => {
+      confirmationHeadingRef.current?.focus({ preventScroll: true });
+    }, 100);
+    return () => clearTimeout(timer);
+  }, [demoSubmitted]);
 
   const validate = (): boolean => {
     const newErrors: Partial<Record<keyof BookingFormData, string>> = {};
@@ -86,6 +101,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
   };
 
   const handleReset = () => {
+    const wasSubmitted = demoSubmitted;
     setDemoSubmitted(false);
     setFormData({
       fullName: '',
@@ -100,7 +116,90 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
       additionalRequirements: '',
     });
     setErrors({});
+    if (wasSubmitted) {
+      setTimeout(() => {
+        formHeadingRef.current?.focus({ preventScroll: true });
+      }, 60);
+    }
   };
+
+  if (demoSubmitted) {
+    return (
+      <div
+        ref={confirmationCardRef}
+        role="region"
+        aria-labelledby="demo-confirmation-heading"
+        className="scroll-mt-28 bg-[#EDF7EF] border border-[#BFE2C6] rounded-3xl p-6 sm:p-10 lg:p-12 shadow-xs text-center space-y-6"
+      >
+        <div role="status" aria-live="polite" className="sr-only">
+          Your Demo Enquiry Is Complete! Thank you for exploring Paw Care Adelaide. Your demonstration enquiry has been completed successfully.
+        </div>
+
+        <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#D7EEDC] border border-[#B3DCBA] text-[#2F6B3E] flex items-center justify-center mx-auto">
+          <CheckCircle2 className="w-9 h-9 sm:w-11 sm:h-11" aria-hidden="true" />
+        </div>
+
+        <div className="space-y-3 max-w-xl mx-auto">
+          <h2
+            ref={confirmationHeadingRef}
+            id="demo-confirmation-heading"
+            tabIndex={-1}
+            className="text-2xl sm:text-3xl font-extrabold text-[#1F4A2B] tracking-tight focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2F6B3E] rounded-lg"
+          >
+            Your Demo Enquiry Is Complete!
+          </h2>
+          <p className="text-base sm:text-lg text-[#2B5335] leading-relaxed">
+            Thank you for exploring Paw Care Adelaide. Your demonstration enquiry has been completed successfully.
+          </p>
+        </div>
+
+        <div className="max-w-xl mx-auto p-4 sm:p-5 rounded-2xl bg-white/80 border border-[#C6E4CC] text-xs sm:text-sm text-[#355A3E] leading-relaxed">
+          This is an academic demonstration. No personal information has been sent or stored by this form, and no real booking has been created.
+        </div>
+
+        <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5">
+          <a
+            href="#home"
+            onClick={(e) => {
+              if (onNavigate) {
+                e.preventDefault();
+                onNavigate('home');
+              }
+            }}
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-[#D96B27] hover:bg-[#C25C1C] rounded-xl shadow-xs transition-colors cursor-pointer"
+          >
+            <Home className="w-4 h-4" aria-hidden="true" />
+            <span>Return to Home</span>
+          </a>
+
+          <a
+            href="#services"
+            onClick={(e) => {
+              if (onNavigate) {
+                e.preventDefault();
+                onNavigate('services');
+              }
+            }}
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-[#2A241F] bg-white hover:bg-[#FAF7F2] border border-[#C6DFCB] rounded-xl transition-colors cursor-pointer"
+          >
+            <span>Explore More Services</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div className="pt-1">
+          <button
+            type="button"
+            onClick={handleReset}
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#2F6B3E] hover:text-[#1F4A2B] underline underline-offset-4 transition-colors cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2F6B3E] rounded"
+          >
+            <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Start Another Demo Enquiry</span>
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-4">
@@ -115,7 +214,11 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
         noValidate
       >
         <div>
-          <h2 className="text-2xl font-bold text-[#2A241F]">
+          <h2
+            ref={formHeadingRef}
+            tabIndex={-1}
+            className="text-2xl font-bold text-[#2A241F] focus:outline-hidden"
+          >
             Pet Care &amp; Profile Enquiry Form
           </h2>
           <p className="text-xs sm:text-sm text-[#665D54] mt-1">
@@ -408,16 +511,6 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
               <RefreshCw className="w-4 h-4 text-[#D96B27]" />
               <span>Reset Form</span>
             </button>
-          </div>
-
-          {/* Accessible status message immediately below button */}
-          <div role="status" aria-live="polite">
-            {demoSubmitted && (
-              <div className="p-4 rounded-2xl bg-[#EBF1EC] border border-[#C6D9CB] text-[#2F4E37] flex items-center gap-3 text-sm font-semibold">
-                <CheckCircle2 className="w-5 h-5 text-[#476F53] shrink-0" />
-                <span>Demo complete! No information was sent or stored. No booking has been created.</span>
-              </div>
-            )}
           </div>
         </div>
       </form>
